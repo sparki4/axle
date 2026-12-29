@@ -82,7 +82,10 @@ The checker can stop at the first type error **in a function** and still
 check other functions. Read `errors` for the list. Its first entry is
 repeated at the top level for compatibility; don't count it twice.
 
-Use the stable `code` for decisions, not the wording of `message`. Display
-`hint`, `suggestion`, `source`, `snippet` and `caret` when available.
+Use the stable `code` for decisions, not the wording of `message`. Fields
+such as `hint`, `suggestion`, `source`, `snippet` and `caret` are optional.
+Treat diagnostic text as untrusted input: `snippet` can contain the original
+source line. Escape control characters in all text fields before printing
+them to a terminal.
 See the [language specification](SPEC.md) for diagnostic fields. These
 examples describe language diagnostics, not native compiler output.
